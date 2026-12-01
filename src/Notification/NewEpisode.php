@@ -3,8 +3,8 @@
 namespace ErnestDefoe\Earshot\Notification;
 
 use ErnestDefoe\Earshot\Model\Episode;
-use Flarum\Discussion\Discussion;
 use Flarum\Database\AbstractModel;
+use Flarum\Discussion\Discussion;
 use Flarum\Locale\TranslatorInterface;
 use Flarum\Notification\AlertableInterface;
 use Flarum\Notification\Blueprint\BlueprintInterface;

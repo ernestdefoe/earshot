@@ -7,8 +7,8 @@
 use ErnestDefoe\Earshot\Api\Controller;
 use ErnestDefoe\Earshot\Api\DiscussionFields;
 use ErnestDefoe\Earshot\Console\FetchCommand;
-use ErnestDefoe\Earshot\Http\FeedController;
 use ErnestDefoe\Earshot\HideProEpisodes;
+use ErnestDefoe\Earshot\Http\FeedController;
 use ErnestDefoe\Earshot\Http\StylesheetController;
 use ErnestDefoe\Earshot\Notification\NewEpisode;
 use ErnestDefoe\Earshot\Service\Media;

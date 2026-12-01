@@ -105,5 +105,4 @@ class Starter
             $this->dispatchEventsFor($discussion, $actor);
         }
     }
-
 }

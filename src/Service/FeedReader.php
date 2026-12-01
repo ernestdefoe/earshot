@@ -69,6 +69,7 @@ class FeedReader
 
         $guid = trim((string) $item->guid) ?: $audio;
         $date = null;
+
         try {
             $date = trim((string) $item->pubDate) !== '' ? Carbon::parse((string) $item->pubDate)->utc() : null;
         } catch (\Throwable) {
