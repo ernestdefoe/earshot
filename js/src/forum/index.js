@@ -5,6 +5,7 @@ import DiscussionHero from 'flarum/forum/components/DiscussionHero';
 import CommentPost from 'flarum/forum/components/CommentPost';
 import LinkButton from 'flarum/common/components/LinkButton';
 import Notification from 'flarum/forum/components/Notification';
+import Extend from 'flarum/common/extenders';
 
 /*
  * Everything else loads on demand, in one chunk with its own stylesheet, so
@@ -41,6 +42,35 @@ function load() {
 
 const page = (name) => () => load().then((mod) => ({ default: mod[name] }));
 
+class NewEpisodeNotification extends Notification {
+  icon() {
+    return 'fas fa-podcast';
+  }
+  href() {
+    const discussion = this.attrs.notification.subject();
+    return discussion ? app.route.discussion(discussion) : app.route('earshot.index');
+  }
+  content() {
+    return t('notifications.new_episode', { show: this.attrs.notification.content()?.show || '' });
+  }
+  excerpt() {
+    return this.attrs.notification.subject()?.title() || null;
+  }
+}
+
+/*
+ * Declarative extenders, exported as `extend` (the name core reads); aliased
+ * because `extend` in this file is core's helper.
+ */
+const extenders = [
+  // Each route also exists in extend.php, so pasted links load.
+  new Extend.Routes().add('earshot.index', '/podcasts', page('PodcastsPage')).add('earshot.show', '/podcasts/:slug', page('ShowPage')),
+
+  new Extend.Notification().add('earshotNewEpisode', NewEpisodeNotification),
+];
+
+export { extenders as extend };
+
 app.initializers.add('ernestdefoe-earshot', () => {
   /**
    * For add-ons: app.earshot.onLoad(fn) runs fn(module) when the chunk has
@@ -57,26 +87,6 @@ app.initializers.add('ernestdefoe-earshot', () => {
 
   // 🚨 app.forum does not exist yet in an initializer: who may see the widget is decided when it draws.
   registerWidgets(app, load);
-
-  // Each route also exists in extend.php, so pasted links load.
-  app.routes['earshot.index'] = { path: '/podcasts', component: page('PodcastsPage') };
-  app.routes['earshot.show'] = { path: '/podcasts/:slug', component: page('ShowPage') };
-
-  app.notificationComponents.earshotNewEpisode = class extends Notification {
-    icon() {
-      return 'fas fa-podcast';
-    }
-    href() {
-      const discussion = this.attrs.notification.subject();
-      return discussion ? app.route.discussion(discussion) : app.route('earshot.index');
-    }
-    content() {
-      return t('notifications.new_episode', { show: this.attrs.notification.content()?.show || '' });
-    }
-    excerpt() {
-      return this.attrs.notification.subject()?.title() || null;
-    }
-  };
 
   extend('flarum/forum/components/NotificationGrid', 'notificationTypes', function (items) {
     items.add('earshotNewEpisode', { name: 'earshotNewEpisode', icon: 'fas fa-podcast', label: t('settings.notify_new_episode') });
