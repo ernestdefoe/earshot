@@ -26,6 +26,7 @@
         "flarum/core": "^2.0"
     },
     "suggest": {
+        "ernestdefoe/bespoke": "A latest-episodes widget in Bespoke's widget area",
         "flarum/tags": "Puts each show's episode discussions in a tag of your choice."
     },
     "extra": {
@@ -38,7 +39,8 @@
                 "color": "#f2c14e"
             },
             "optional-dependencies": [
-                "flarum/tags"
+                "flarum/tags",
+                "ernestdefoe/bespoke"
             ]
         }
     },
