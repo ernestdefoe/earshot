@@ -16,7 +16,7 @@
   background: @hero-bg;
   padding: 36px 0 32px;
   margin-bottom: 28px;
-  text-align: left;
+  text-align: start;
   border: 0;
 
   .DiscussionHero-title {
@@ -25,7 +25,7 @@
     font-weight: 700;
     line-height: 1.15;
     margin: 0 0 6px;
-    text-align: left;
+    text-align: start;
     text-wrap: balance;
   }
 
@@ -72,6 +72,12 @@
         linear-gradient(90deg, rgba(8, 10, 14, 0.94) 0%, rgba(8, 10, 14, 0.82) 42%, rgba(8, 10, 14, 0.5) 100%),
         linear-gradient(0deg, rgba(8, 10, 14, 0.85) 0%, transparent 40%);
     }
+
+    &:dir(rtl)::after {
+      background:
+        linear-gradient(270deg, rgba(8, 10, 14, 0.94) 0%, rgba(8, 10, 14, 0.82) 42%, rgba(8, 10, 14, 0.5) 100%),
+        linear-gradient(0deg, rgba(8, 10, 14, 0.85) 0%, transparent 40%);
+    }
   }
 
   &-inner {
@@ -95,7 +101,7 @@
   &-badge {
     position: absolute;
     top: 10px;
-    right: 10px;
+    inset-inline-end: 10px;
     background: @gold;
     color: #1b1608;
     font-size: 12px;
@@ -282,7 +288,7 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
       color: inherit;
       font: inherit;
-      text-align: left;
+      text-align: start;
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -337,7 +343,7 @@
   }
 
   &-attribution {
-    margin-left: auto;
+    margin-inline-start: auto;
     font-size: 11px;
     opacity: 0.55;
   }
@@ -400,7 +406,7 @@
     }
 
     &-attribution {
-      margin-left: 0;
+      margin-inline-start: 0;
       width: 100%;
     }
   }
@@ -504,6 +510,7 @@
 
   &::before {
     content: '';
+    // a play triangle: media controls point the same way in both directions
     border-left: 6px solid currentColor;
     border-top: 4px solid transparent;
     border-bottom: 4px solid transparent;
@@ -605,7 +612,7 @@
     display: inline-flex;
 
     .Avatar + .Avatar {
-      margin-left: -6px;
+      margin-inline-start: -6px;
       box-shadow: 0 0 0 2px var(--body-bg);
     }
   }
@@ -722,8 +729,8 @@ body.Earshot-docked {
 
 .EarshotDock {
   position: fixed;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   bottom: 0;
   z-index: 1001;
   height: 72px;
@@ -838,6 +845,7 @@ body.Earshot-docked {
 
   &-fill {
     position: absolute;
+    // the timeline stays left to right in both directions: seeking and chapter ticks use physical x
     inset: 0 auto 0 0;
     width: calc(var(--earshot-progress) * 100%);
     border-radius: 3px;
@@ -871,7 +879,7 @@ body.Earshot-docked {
     &::after {
       content: '';
       position: absolute;
-      left: 0;
+      inset-inline-start: 0;
       top: 0;
       height: 2px;
       width: calc(var(--earshot-progress) * 100%);
@@ -1000,4 +1008,9 @@ body.Earshot-docked {
   justify-content: space-between;
   gap: 8px 16px;
   margin-bottom: 4px;
+}
+
+// Back and next arrows follow the reading direction on right-to-left forums.
+:dir(rtl) .EarshotHero-pill .fa-chevron-left {
+  transform: scaleX(-1);
 }
