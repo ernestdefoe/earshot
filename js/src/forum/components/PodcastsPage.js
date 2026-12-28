@@ -11,7 +11,7 @@ import { api } from '../api';
 import { t, date, number, cover, avatar } from '../util';
 import ShowModal from './ShowModal';
 
-/** Every show, the most recently updated first. */
+/** Every show, the most recently updated first. No `IndexPage` class: see ShowPage. */
 export default class PodcastsPage extends Page {
   oninit(vnode) {
     super.oninit(vnode);
@@ -33,7 +33,7 @@ export default class PodcastsPage extends Page {
     app.setTitleCount(0);
 
     return (
-      <PageStructure className="IndexPage EarshotPage" hero={() => this.hero()} sidebar={() => <IndexSidebar />}>
+      <PageStructure className="EarshotPage" hero={() => this.hero()} sidebar={() => <IndexSidebar />}>
         {this.content()}
       </PageStructure>
     );

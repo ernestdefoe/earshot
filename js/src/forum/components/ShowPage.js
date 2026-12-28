@@ -17,7 +17,13 @@ import EpisodeModal from './EpisodeModal';
 
 /**
  * A show: its hero, then its episodes, newest first, a page at a time. Core's
- * PageStructure and IndexSidebar, so themes that style the index style this.
+ * PageStructure and IndexSidebar, so a theme gives it the side menu its other
+ * pages have.
+ *
+ * 🚨 Never the `IndexPage` class: that is the discussion index alone (core's
+ * own /posts does without it too). Themes take the index's menu away and draw
+ * their own: here GridIron Nation hid the menu and kept its empty widget
+ * column, and Bespoke turned it into tiles above the episodes.
  */
 export default class ShowPage extends Page {
   oninit(vnode) {
@@ -60,7 +66,7 @@ export default class ShowPage extends Page {
     app.setTitleCount(0);
 
     return (
-      <PageStructure className="IndexPage EarshotPage" hero={() => this.hero()} sidebar={() => <IndexSidebar />}>
+      <PageStructure className="EarshotPage" hero={() => this.hero()} sidebar={() => <IndexSidebar />}>
         {this.content()}
       </PageStructure>
     );
