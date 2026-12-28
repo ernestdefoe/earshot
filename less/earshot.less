@@ -80,6 +80,18 @@
     background: fade(@gold, 18%);
   }
 
+  // The cover keeps clear of the header's edge, level with the page below it:
+  // Bespoke zeroes .container's side padding in a header. Its full-width layout
+  // sets a wider one, on the page too, which stays.
+  @media (min-width: 768px) {
+    :root:not([data-bespoke-fullwidth='on']) & {
+      .EarshotHero-inner,
+      .EarshotHero-index {
+        padding-inline: 15px;
+      }
+    }
+  }
+
   @media @phone {
     padding: 18px 0 20px;
     margin-bottom: 18px;
