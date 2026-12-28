@@ -1,6 +1,7 @@
 import app from 'flarum/forum/app';
 import { extend, override } from 'flarum/common/extend';
 import IndexSidebar from 'flarum/forum/components/IndexSidebar';
+import PageStructure from 'flarum/forum/components/PageStructure';
 import DiscussionHero from 'flarum/forum/components/DiscussionHero';
 import CommentPost from 'flarum/forum/components/CommentPost';
 import LinkButton from 'flarum/common/components/LinkButton';
@@ -136,3 +137,33 @@ app.initializers.add('ernestdefoe-earshot', () => {
     );
   });
 });
+
+/*
+ * With Waymark, an episode's breadcrumbs name its podcast, just before the
+ * episode: Home › Tag › Podcast › Episode. NamePodcastInBreadcrumbs says the
+ * same to search engines.
+ *
+ * 🚨 Not app.waymark.register('discussion'): a registered trail replaces
+ * Waymark's own (the tags), for every discussion. The low priority runs this
+ * after Waymark has added its trail.
+ */
+app.initializers.add(
+  'ernestdefoe-earshot-breadcrumbs',
+  () => {
+    extend(PageStructure.prototype, 'mainItems', function (items) {
+      if (!app.waymark || !items.has('waymark')) return;
+
+      const show = app.current.get('discussion')?.attribute('earshot')?.show;
+      if (!show) return;
+
+      const { crumbsFor, Trail } = app.waymark;
+      const crumbs = crumbsFor(app.current.get('routeName'));
+      const episode = crumbs.pop();
+      items.setContent(
+        'waymark',
+        <Trail crumbs={[...crumbs, { label: show.title, href: app.route('earshot.show', { slug: show.slug }) }, episode]} />
+      );
+    });
+  },
+  -100
+);

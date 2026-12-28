@@ -10,6 +10,7 @@ use ErnestDefoe\Earshot\Console\FetchCommand;
 use ErnestDefoe\Earshot\HideProEpisodes;
 use ErnestDefoe\Earshot\Http\FeedController;
 use ErnestDefoe\Earshot\Http\StylesheetController;
+use ErnestDefoe\Earshot\NamePodcastInBreadcrumbs;
 use ErnestDefoe\Earshot\Notification\NewEpisode;
 use ErnestDefoe\Earshot\Service\Media;
 use Flarum\Api\Context;
@@ -19,8 +20,10 @@ use Flarum\Api\Schema;
 use Flarum\Discussion\Discussion;
 use Flarum\Extend;
 use Flarum\Extension\Event as ExtensionEvent;
+use Flarum\Extension\ExtensionManager;
 use Flarum\Foundation\Paths;
 use Flarum\Http\UrlGenerator;
+use FoF\Seo\Event\PreparingPageMeta;
 use Illuminate\Console\Scheduling\Event;
 
 return [
@@ -88,6 +91,12 @@ return [
         ->listen(ExtensionEvent\Enabled::class, [HideProEpisodes::class, 'changed'])
         ->listen(ExtensionEvent\Disabled::class, [HideProEpisodes::class, 'changed'])
         ->listen(ExtensionEvent\Uninstalled::class, [HideProEpisodes::class, 'changed']),
+
+    // Waymark's trail names an episode's podcast; so do the breadcrumbs FoF SEO gives search engines.
+    (new Extend\Conditional())
+        ->when(fn (ExtensionManager $extensions) => $extensions->isEnabled('ernestdefoe-waymark') && $extensions->isEnabled('fof-seo'), fn () => [
+            (new Extend\Event())->listen(PreparingPageMeta::class, NamePodcastInBreadcrumbs::class),
+        ]),
 
     (new Extend\Notification())
         ->type(NewEpisode::class, ['alert', 'email']),

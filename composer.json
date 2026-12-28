@@ -27,6 +27,7 @@
     },
     "suggest": {
         "ernestdefoe/bespoke": "A latest-episodes widget in Bespoke's widget area",
+        "ernestdefoe/waymark": "Breadcrumbs that name an episode's podcast.",
         "flarum/tags": "Puts each show's episode discussions in a tag of your choice."
     },
     "extra": {
@@ -40,7 +41,9 @@
             },
             "optional-dependencies": [
                 "flarum/tags",
-                "ernestdefoe/bespoke"
+                "ernestdefoe/bespoke",
+                "ernestdefoe/waymark",
+                "fof/seo"
             ]
         }
     },
@@ -59,7 +62,9 @@
     "require-dev": {
         "flarum/phpstan": "^2.0",
         "flarum/testing": "^2.0",
-        "flarum/tags": "^2.0"
+        "flarum/tags": "^2.0",
+        "ernestdefoe/waymark": "^1.6",
+        "fof/seo": "^4.0"
     },
     "scripts": {
         "test": [
