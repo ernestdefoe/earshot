@@ -6,6 +6,7 @@
 @hero-bg: #0b0d11;
 @hero-ink: #f2f0eb;
 @gold: #f2c14e;
+@gold-ink: #1b1608;
 
 // ---- Hero -------------------------------------------------------------------
 .Hero.EarshotHero.EarshotHero.EarshotHero {
@@ -40,6 +41,43 @@
     margin: 0 0 8px;
     padding: 0;
     list-style: none;
+  }
+
+  // 🚨 Background AND text, at this weight. A theme's primary button is made for
+  // the theme's own page, and this header is dark in every scheme: Bespoke's
+  // tinted buttons came out dark on dark. The gold of the episode's play button.
+  .Button--primary {
+    background: @gold;
+    color: @gold-ink;
+    border: 0;
+
+    &:hover,
+    &:focus,
+    &:active {
+      background: lighten(@gold, 9%);
+      color: @gold-ink;
+      filter: none;
+    }
+  }
+
+  // The others are glass over the artwork: a stronger tint would lose the text
+  // on white art, so hovering draws an edge as well.
+  .EarshotHero-links .Button:not(.Button--primary),
+  .EarshotHero-button.Button {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+
+    &:hover,
+    &:focus,
+    &:active {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+    }
+  }
+
+  .EarshotHero-button--on.Button {
+    background: fade(@gold, 18%);
   }
 
   @media @phone {
@@ -327,22 +365,6 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-  }
-
-  &-links .Button:not(.Button--primary),
-  &-button.Button {
-    background: rgba(255, 255, 255, 0.12);
-    color: #fff;
-
-    &:hover,
-    &:focus-visible {
-      background: rgba(255, 255, 255, 0.2);
-      color: #fff;
-    }
-  }
-
-  &-button--on.Button {
-    background: fade(@gold, 22%);
   }
 
   &-attribution {
