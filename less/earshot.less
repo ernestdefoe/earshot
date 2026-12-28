@@ -29,10 +29,13 @@
     text-wrap: balance;
   }
 
+  // One row above the title. Themes lay out core's hero, where the title is one
+  // of these items, as a centred column (GridIron Nation): say row, and start.
   .DiscussionHero-items {
     display: flex;
-    flex-wrap: wrap;
+    flex-flow: row wrap;
     align-items: center;
+    justify-content: flex-start;
     gap: 8px;
     margin: 0 0 8px;
     padding: 0;
