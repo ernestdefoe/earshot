@@ -28,7 +28,8 @@
     "suggest": {
         "ernestdefoe/bespoke": "A latest-episodes widget in Bespoke's widget area",
         "ernestdefoe/waymark": "Breadcrumbs that name an episode's podcast.",
-        "flarum/tags": "Puts each show's episode discussions in a tag of your choice."
+        "flarum/tags": "Puts each show's episode discussions in a tag of your choice.",
+        "ianm/gravatar": "Hosts and guests show the same Gravatar pictures as the rest of the forum."
     },
     "extra": {
         "flarum-extension": {
@@ -43,7 +44,8 @@
                 "flarum/tags",
                 "ernestdefoe/bespoke",
                 "ernestdefoe/waymark",
-                "fof/seo"
+                "fof/seo",
+                "ianm/gravatar"
             ]
         }
     },
@@ -64,7 +66,8 @@
         "flarum/testing": "^2.0",
         "flarum/tags": "^2.0",
         "ernestdefoe/waymark": "^1.6",
-        "fof/seo": "^4.0"
+        "fof/seo": "^4.0",
+        "ianm/gravatar": "^2.0"
     },
     "scripts": {
         "test": [

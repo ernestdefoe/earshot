@@ -4,6 +4,7 @@ namespace ErnestDefoe\Earshot\Api;
 
 use ErnestDefoe\Earshot\Model\Episode;
 use ErnestDefoe\Earshot\Model\Show;
+use ErnestDefoe\Earshot\Pictures;
 use ErnestDefoe\Earshot\Service\Media;
 use Flarum\Http\UrlGenerator;
 use Flarum\User\User;
@@ -21,6 +22,7 @@ class Presenter
         private Media $media,
         private UrlGenerator $url,
         private ConnectionInterface $db,
+        private Pictures $pictures,
     ) {
     }
 
@@ -154,7 +156,7 @@ class Presenter
             'id' => $u->id,
             'username' => $u->username,
             'displayName' => $u->display_name,
-            'avatarUrl' => $u->avatar_url,
+            'avatarUrl' => $this->pictures->of($u),
             'slug' => $u->slug ?? $u->username,
         ];
     }

@@ -12,6 +12,7 @@ use ErnestDefoe\Earshot\Http\FeedController;
 use ErnestDefoe\Earshot\Http\StylesheetController;
 use ErnestDefoe\Earshot\NamePodcastInBreadcrumbs;
 use ErnestDefoe\Earshot\Notification\NewEpisode;
+use ErnestDefoe\Earshot\Pictures;
 use ErnestDefoe\Earshot\Service\Media;
 use Flarum\Api\Context;
 use Flarum\Api\Resource\DiscussionResource;
@@ -94,6 +95,8 @@ return [
 
     // Waymark's trail names an episode's podcast; so do the breadcrumbs FoF SEO gives search engines.
     (new Extend\Conditional())
+        // Members' pictures follow the Gravatar extension's settings.
+        ->whenExtensionEnabled('ianm-gravatar', fn () => [new Pictures()])
         ->when(fn (ExtensionManager $extensions) => $extensions->isEnabled('ernestdefoe-waymark') && $extensions->isEnabled('fof-seo'), fn () => [
             (new Extend\Event())->listen(PreparingPageMeta::class, NamePodcastInBreadcrumbs::class),
         ]),
